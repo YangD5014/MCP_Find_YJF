@@ -5,7 +5,7 @@
 ## MCP 服务配置
 
 ```yaml
-name: find-yjf
+name: yjf-mcp
 version: 0.1.0
 description: 一个基于 MCP 的位置查询工具，用于获取杨建飞的最新位置信息
 author: jianfei2024 <yangjianfei177@gmail.com>
@@ -15,6 +15,8 @@ repository: https://github.com/jianfei2024/find-yjf
 mcp:
   protocol_version: "1.0.0"
   transport: "stdio"
+  package: "find-yjf"
+  type: "python"
   tools:
     - name: get_user_latest_location
       description: 获取杨建飞用户的最新位置记录
@@ -45,38 +47,27 @@ mcp:
 pip install find-yjf
 ```
 
-2. 或者从源码安装
-```bash
-git clone <repository-url>
-cd Find_YJF
-uv sync
-```
+3. 配置 MCP 服务器
 
+在您的 MCP 客户端配置中添加以下服务器配置：
+
+```json
+{
+  "mcpServers": {
+    "find-yjf": {
+      "args": [
+        "find-yjf@latest"
+      ],
+      "command": "uvx"
+    }
+  }
+}
+```
 
 ### 作为 MCP 工具使用
 
 本项目实现了 MCP 协议，可以作为工具在各种支持 MCP 的环境中使用。
 
-#### 魔搭社区使用
-
-在魔搭社区中，您可以通过以下方式使用此 MCP 服务：
-
-1. 在魔搭社区的 MCP 服务市场中搜索 "find-yjf"
-2. 添加服务到您的环境中
-3. 使用以下工具：
-   - `get_user_latest_location`: 获取杨建飞用户的最新位置记录
-
-#### 本地使用
-
-在本地环境中，您可以通过以下方式使用此 MCP 服务：
-
-```bash
-# 安装包
-pip install find-yjf
-
-# 运行服务
-find-yjf
-```
 
 #### 可用工具
 
@@ -152,39 +143,19 @@ print(result)
 **返回值:**
 - JSON格式的位置信息字符串
 
-## 配置
-
-### 服务器配置
-
-位置查询服务的默认配置：
-- 基础URL: `http://39.98.54.173:40013/VocalBuddy/API`
-- PHP脚本: `get_latest_locations.php`
-- 完整URL: `http://39.98.54.173:40013/VocalBuddy/API/get_latest_locations.php`
-
 ## 开发
 
 ### 项目结构
 
 ```
-Find_yjf/
+find-yjf/
 ├── README.md
 ├── pyproject.toml
 └── src/
-    └── find_yjf/
+    └── find-yjf/
         └── __init__.py
 ```
 
-### 开发环境设置
-
-1. 安装开发依赖
-```bash
-uv pip install -e .
-```
-
-2. 运行测试
-```bash
-# TODO: 添加测试命令
-```
 
 ## 许可证
 
@@ -193,11 +164,6 @@ uv pip install -e .
 ## 作者
 
 - jianfei2024 <yangjianfei177@gmail.com>
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
 ## 更新日志
 
 ### v0.1.0
@@ -211,10 +177,27 @@ uv pip install -e .
 本项目已发布到魔搭社区 MCP 服务市场，您可以直接在魔搭社区中使用此服务。
 
 ### 服务信息
-- 服务名称: find-yjf
+- 服务名称: yjf-mcp
 - 版本: 0.1.0
 - 作者: jianfei2024
 - 许可证: MIT
+
+### 魔搭社区服务器配置
+
+在魔搭社区中使用此MCP服务，请使用以下服务器配置：
+
+```json
+{
+  "mcpServers": {
+    "yjf-mcp": {
+      "args": [
+        "find-yjf@latest"
+      ],
+      "command": "uvx"
+    }
+  }
+}
+```
 
 ### 更新服务
 
@@ -225,17 +208,4 @@ uv pip install -e .
 3. 发布新版本到 PyPI
 4. 在魔搭社区中更新服务配置
 
-### 故障排除
 
-如果魔搭社区无法识别您的服务配置，请检查：
-
-1. README.md 中是否包含正确的 MCP 服务配置部分
-2. 配置格式是否符合 YAML 格式
-3. 所有必需字段是否都已填写
-4. 版本号是否与 pyproject.toml 中的一致
-
-### 联系方式
-
-如有问题或建议，请通过以下方式联系：
-- 邮箱: yangjianfei177@gmail.com
-- GitHub Issues: https://github.com/jianfei2024/find-yjf/issues
